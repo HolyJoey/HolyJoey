@@ -15,12 +15,12 @@
 | [**Debian-Hyprland**](https://github.com/HolyJoey/Debian-Hyprland) | My whole Hyprland setup for Debian 13. One script installs it all, unattended. |
 | [**yapfast**](https://github.com/HolyJoey/yapfast) | Yapfast fork restyled to look like Discord's own app. |
 
-### 🎮 BO2 on Switch (Requiem NX)
+### 🎮 BO2 Requiem (Switch / Android)
 
 | repo | what it does |
 | --- | --- |
-| [**BO2-switch-fov**](https://github.com/HolyJoey/BO2-switch-fov) | 120+ FOV for Zombies and Multiplayer. Patches your own `.nro` in the browser. |
-| [**BO2-Switch-Zombies-Declassified**](https://github.com/HolyJoey/BO2-Switch-Zombies-Declassified) | Zombies Declassified 2.0.5 fixed for Switch: crash fixes, loading screens, map art. |
+| [**BO2-switch-fov**](https://github.com/HolyJoey/BO2-switch-fov) | 120+ FOV for Zombies and Multiplayer on Switch. Patches your own `.nro` in the browser. |
+| [**BO2-Requiem-Zombies-Declassified**](https://github.com/HolyJoey/BO2-Requiem-Zombies-Declassified) | Zombies Declassified 2.0.5 fixed for Switch and Android: crash fixes, loading screens, map art, faster loading. |
 
 ### 🧩 GTA V Stand
 
