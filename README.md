@@ -19,7 +19,7 @@
 
 | repo | what it does |
 | --- | --- |
-| [**Requiem-FOV-Patcher**](https://github.com/HolyJoey/Requiem-FOV-Patcher) | Up to 160 FOV for Zombies and Multiplayer on Switch, and on Android (experimental). Patches your own files in the browser. |
+| [**Requiem-FOV-Patcher**](https://github.com/HolyJoey/Requiem-FOV-Patcher) | Up to 160 FOV for Zombies and Multiplayer on Switch and Android. Patches your own files in the browser. |
 | [**BO2-Requiem-Zombies-Declassified**](https://github.com/HolyJoey/BO2-Requiem-Zombies-Declassified) | Zombies Declassified 2.0.5 fixed for Switch and Android: crash fixes, loading screens, map art, faster loading. |
 | [**BO2-TranZit-Revamped**](https://github.com/HolyJoey/BO2-TranZit-Revamped-2024-Mod-Source-Codes) | Ultimateman's TranZit Revamped ported to Switch: lobby crash fix, precompiled scripts, new ammo counter. Plus a QOL version. |
 
