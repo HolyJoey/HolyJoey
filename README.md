@@ -6,6 +6,12 @@
 
 <br>
 
+### 🕹️ Switch ports
+
+| repo | what it does |
+| --- | --- |
+| [**buckshot-roulette-nx**](https://github.com/HolyJoey/buckshot-roulette-nx) | Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. Online multiplayer with PC crossplay. Build it [in your browser](https://holyjoey.github.io/buckshot-roulette-nx/) from your own copy. |
+
 ### 💻 Desktop & tools
 
 | repo | what it does |
