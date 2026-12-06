@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/HolyJoey/Debian-Hyprland" title="Get this setup: Debian-Hyprland">
-    <img src="assets/terminal.svg" alt="fastfetch on joey@thinkpad: Debian 13, Hyprland, kitty, zsh. Into modding and reverse engineering. Discord holyjoey." width="746">
+    <img src="assets/terminal.svg" alt="fastfetch on joey@thinkpad: Debian 13, Hyprland, kitty, zsh. Into modding and reverse engineering. Discord &quot;holyjoey.&quot;" width="746">
   </a>
 </div>
 
@@ -31,5 +31,5 @@
 </p>
 
 <p>
-<img src="assets/footer.svg" alt="Contact: Discord holyjoey. Issues welcome on any repo." width="100%">
+<img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">
 </p>

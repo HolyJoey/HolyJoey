@@ -289,13 +289,13 @@ def draw_card(w, h, title, lines, tags, stars, retired, label):
 
 
 def footer():
-    svg = Svg(WIDTHS[1], 112, "echo $CONTACT: discord holyjoey. Issues welcome on any repo.")
+    svg = Svg(WIDTHS[1], 112, 'echo $CONTACT: discord "holyjoey." Issues welcome on any repo.')
     frame(svg)
     svg.text(PAD, 32, "❯", 13, RED, bold=True)
     svg.text(PAD + 16, 32, "echo $CONTACT", 13, TEXT)
     svg.text(PAD, 56, "discord ", 13, BODY)
-    svg.text(PAD + width("discord ", 13), 56, "holyjoey.", 13, WHITE, bold=True)
-    svg.text(PAD + width("discord holyjoey.", 13), 56, " · issues welcome on any repo", 13, BODY)
+    svg.text(PAD + width("discord ", 13), 56, '"holyjoey."', 13, WHITE, bold=True)
+    svg.text(PAD + width('discord "holyjoey."', 13), 56, " · issues welcome on any repo", 13, BODY)
     seg = width("@joey", 13) + 22
     svg.raw(arrow(PAD, 70, seg, 24, EDGE, False))
     svg.text(PAD + 9, 87, "@joey", 13, TEXT, bold=True)
@@ -339,7 +339,7 @@ def main():
         '<div align="center">',
         '  <a href="https://github.com/HolyJoey/Debian-Hyprland" title="Get this setup: Debian-Hyprland">',
         '    <img src="assets/terminal.svg" alt="fastfetch on joey@thinkpad: Debian 13, Hyprland, kitty, zsh. '
-        'Into modding and reverse engineering. Discord holyjoey." width="746">',
+        'Into modding and reverse engineering. Discord &quot;holyjoey.&quot;" width="746">',
         "  </a>",
         "</div>",
         "",
@@ -388,7 +388,7 @@ def main():
         lines.append("</p>")
         readme += lines
     write(out / "footer.svg", footer())
-    readme += ["", "<p>", '<img src="assets/footer.svg" alt="Contact: Discord holyjoey. Issues welcome on any repo." width="100%">', "</p>", ""]
+    readme += ["", "<p>", '<img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">', "</p>", ""]
     (ROOT / "README.md").write_text("\n".join(readme))
 
 
