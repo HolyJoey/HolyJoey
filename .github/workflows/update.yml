@@ -1,6 +1,7 @@
-# Each Monday, asks GitHub for every repo's stars, redraws the cards and
-# commits them if a count changed. Run it by hand from the Actions tab too.
-name: Update star counts
+# Each Monday, asks GitHub for every repo's stars and latest release, redraws
+# the cards and commits them if anything changed. Run it by hand from the
+# Actions tab too.
+name: Update stars and releases
 
 on:
   schedule:
@@ -11,11 +12,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: stars
+  group: update
   cancel-in-progress: false
 
 jobs:
-  stars:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,17 +26,17 @@ jobs:
           python-version: "3.13"
       # The versions that drew the cards, so the same counts give the same bytes.
       - run: pip install fonttools==4.57.0 brotli==1.1.0
-      - run: python3 assets/make.py --update-stars
+      - run: python3 assets/make.py --update
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit what changed
         run: |
           if git diff --quiet; then
-            echo "No star count changed."
+            echo "No star count or release changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md assets
-          git commit -m "Update star counts"
+          git commit -m "Update stars and releases"
           git push

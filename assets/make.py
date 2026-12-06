@@ -4,10 +4,10 @@ as SVGs in the style of terminal.svg, and writes README.md around them.
 
 terminal.svg is drawn by hand and left alone. Run from anywhere:
 
-    python3 assets/make.py                  # with the counts in stars.json
-    python3 assets/make.py --update-stars   # asks GitHub for the counts first
+    python3 assets/make.py            # with the stars and releases in repos.json
+    python3 assets/make.py --update   # asks GitHub for them first
 
-.github/workflows/stars.yml runs the second each week and commits what
+.github/workflows/update.yml runs the second each week and commits what
 changed. Each SVG carries its own subset of the JetBrains Mono in fonts/, so
 GitHub, which loads no outside fonts into an <img>, shows the same letters
 everywhere. Needs fontTools and brotli (Debian: python3-fonttools
@@ -16,12 +16,14 @@ python3-brotli; pip: fonttools brotli).
 
 import argparse
 import base64
+import datetime
 import html
 import io
 import json
 import logging
 import os
 from pathlib import Path
+import urllib.error
 import urllib.request
 
 from fontTools import subset
@@ -33,8 +35,8 @@ ROOT = HERE.parent
 FONTS = HERE / "fonts"
 REGULAR = FONTS / "JetBrainsMono-Regular.ttf"
 BOLD = FONTS / "JetBrainsMono-Bold.ttf"
-# Each repo's stars, as GitHub last said.
-STARS = HERE / "stars.json"
+# Each repo's stars and latest release, as GitHub last said.
+REPOS = HERE / "repos.json"
 USER = "HolyJoey"
 
 # terminal.svg's colours.
@@ -55,7 +57,8 @@ logging.getLogger("fontTools.subset").setLevel(logging.ERROR)
 ADVANCE = 0.6  # JetBrains Mono: every glyph is 600/1000 em wide.
 
 # Each section: its folder, its column count, and its repos as
-# (repo, shown name, description, tags, extra). Stars come from stars.json.
+# (repo, shown name, description, tags, extra). Stars and releases come from
+# repos.json.
 SECTIONS = [
     ("~/switch-ports", 1, [
         ("buckshot-roulette-nx", None,
@@ -232,6 +235,11 @@ def arrow(x, y, w, h, fill, notch):
     return f'<polygon points="{" ".join(f"{a:g},{b:g}" for a, b in points)}" fill="{fill}"/>'
 
 
+# The cursor's blink, as terminal.svg's; still for those who ask for less motion.
+BLINK = ("@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}"
+         "@media (prefers-reduced-motion:reduce){.cur{animation:none}}")
+
+
 def heading(path, count):
     size, h = 13, 30
     svg = Svg(WIDTHS[1], 40, f"HolyJoey {path}: ls, {count}")
@@ -246,7 +254,11 @@ def heading(path, count):
     x3 = x2 + second + 26
     svg.text(x3, y + 20, "❯", 14, RED, bold=True)
     svg.text(x3 + 16, y + 20, "ls", 14, TEXT)
-    rule_start = x3 + 16 + width("ls", 14) + 14
+    # The header's cursor, blinking as it does.
+    cursor = x3 + 16 + width("ls", 14) + 8
+    svg.raw(f'<rect class="cur" x="{cursor:g}" y="{y + 6:g}" width="8" height="17" fill="{TEXT}"/>')
+    svg.style = BLINK
+    rule_start = cursor + 8 + 14
     count_w = width(count, 12)
     svg.raw(f'<rect x="{rule_start:g}" y="{y + h / 2:g}" width="{svg.w - count_w - 14 - rule_start:g}" '
             f'height="1" fill="{EDGE}"/>')
@@ -254,14 +266,51 @@ def heading(path, count):
     return svg
 
 
-def card(name, shown, text, tags, extra, columns):
+CHIP_H = 20
+CHIP_GAP = 6
+CHIP_ROW = CHIP_H + 5
+
+
+def when(day):
+    """`4 Dec`, or `4 Dec 2025` before this year."""
+    date = datetime.date.fromisoformat(day)
+    shown = f"{date.day} {date:%b}"
+    return shown if date.year == datetime.date.today().year else f"{shown} {date.year}"
+
+
+def chips_of(tags, release, retired):
+    """(text, filled, stroke, colour) of each chip: the latest release first,
+    filled, then the tags, then retired."""
+    chips = []
+    if release:
+        chips.append((f"{release['tag']} · {when(release['date'])}", True, DEEP, WHITE))
+    chips += [(tag, False, EDGE, TAG) for tag in tags]
+    if retired:
+        chips.append(("retired", False, DEEP, "#ff6b6b"))
+    return chips
+
+
+def place_chips(chips, w):
+    """Each chip's x and row, starting a row when the next doesn't fit."""
+    placed, x, row = [], PAD, 0
+    for chip in chips:
+        tw = width(chip[0], TAG_SIZE) + 14
+        if x > PAD and x + tw > w - PAD:
+            x, row = PAD, row + 1
+        placed.append((chip, x, row, tw))
+        x += tw + CHIP_GAP
+    return placed, row + 1
+
+
+def card(name, shown, text, tags, extra, columns, release):
     w = WIDTHS[1 if extra.get("wide") else columns]
     title = shown or name
     lines = wrap(text, BODY_SIZE, w - 2 * PAD)
-    return w, title, lines
+    placed, rows = place_chips(chips_of(tags, release, extra.get("retired")), w)
+    return w, title, lines, placed, rows
 
 
-def draw_card(w, h, title, lines, tags, stars, retired, label):
+def draw_card(w, h, title, lines, placed, rows, stars, retired, label):
     svg = Svg(w, h, label)
     frame(svg)
     group_open = '<g opacity="0.6">' if retired else "<g>"
@@ -276,14 +325,15 @@ def draw_card(w, h, title, lines, tags, stars, retired, label):
         svg.text(w - PAD, 34, count, 12, MUTED, anchor="end")
     for i, line in enumerate(lines):
         svg.text(PAD, 62 + i * LINE, line, BODY_SIZE, BODY)
-    x, ty = PAD, h - PAD - 20
-    chips = [(tag, EDGE, TAG) for tag in tags] + ([("retired", DEEP, "#ff6b6b")] if retired else [])
-    for tag, stroke, colour in chips:
-        tw = width(tag, TAG_SIZE) + 14
-        svg.raw(f'<rect x="{x + 0.5:g}" y="{ty + 0.5:g}" width="{tw:g}" height="19" rx="4" '
-                f'fill="none" stroke="{stroke}"/>')
-        svg.text(x + 7, ty + 14, tag, TAG_SIZE, colour)
-        x += tw + 6
+    top = h - PAD - CHIP_H - (rows - 1) * CHIP_ROW
+    for (text, filled, stroke, colour), x, row, tw in placed:
+        ty = top + row * CHIP_ROW
+        if filled:
+            svg.raw(f'<rect x="{x:g}" y="{ty:g}" width="{tw:g}" height="20" rx="4" fill="{stroke}"/>')
+        else:
+            svg.raw(f'<rect x="{x + 0.5:g}" y="{ty + 0.5:g}" width="{tw:g}" height="19" rx="4" '
+                    f'fill="none" stroke="{stroke}"/>')
+        svg.text(x + 7, ty + 14, text, TAG_SIZE, colour, bold=filled)
     svg.raw("</g>")
     return svg
 
@@ -300,8 +350,7 @@ def footer():
     svg.raw(arrow(PAD, 70, seg, 24, EDGE, False))
     svg.text(PAD + 9, 87, "@joey", 13, TEXT, bold=True)
     svg.raw(f'<rect class="cur" x="{PAD + seg + 20:g}" y="73" width="9" height="18" fill="{TEXT}"/>')
-    svg.style = ("@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}"
-                 "@media (prefers-reduced-motion:reduce){.cur{animation:none}}")
+    svg.style = BLINK
     return svg
 
 
@@ -310,30 +359,47 @@ def write(path, svg):
     path.write_text(svg.render())
 
 
-def update_stars():
-    """Asks GitHub for the stars of every repo of the account's."""
+def api(path):
+    """GitHub's answer to a GET, or None for a 404."""
     request = urllib.request.Request(
-        f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner",
+        f"https://api.github.com/{path}",
         headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme"})
     if token := os.environ.get("GITHUB_TOKEN"):
         request.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(request, timeout=30) as response:
-        repos = json.load(response)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def update():
+    """Asks GitHub for the stars and latest release of every repo shown."""
+    listed = api(f"users/{USER}/repos?per_page=100&type=owner")
     shown = {repo[0] for _, _, repos_ in SECTIONS for repo in repos_}
-    counts = {repo["name"]: repo["stargazers_count"] for repo in repos if repo["name"] in shown}
-    missing = shown - counts.keys()
+    stars = {repo["name"]: repo["stargazers_count"] for repo in listed if repo["name"] in shown}
+    missing = shown - stars.keys()
     if missing:
-        raise SystemExit(f"GitHub didn't list {', '.join(sorted(missing))}; stars.json left as it was")
-    STARS.write_text(json.dumps(dict(sorted(counts.items())), indent=2) + "\n")
+        raise SystemExit(f"GitHub didn't list {', '.join(sorted(missing))}; repos.json left as it was")
+    found = {}
+    for name in sorted(shown):
+        entry = {"stars": stars[name]}
+        # A repo without releases answers 404.
+        if latest := api(f"repos/{USER}/{name}/releases/latest"):
+            entry["release"] = {"tag": latest["tag_name"], "date": latest["published_at"][:10]}
+        found[name] = entry
+    REPOS.write_text(json.dumps(found, indent=2, ensure_ascii=False) + "\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--update-stars", action="store_true", help="ask GitHub for the star counts first")
+    parser.add_argument("--update", action="store_true", help="ask GitHub for the stars and releases first")
     args = parser.parse_args()
-    if args.update_stars:
-        update_stars()
-    counts = json.loads(STARS.read_text())
+    if args.update:
+        update()
+    known = json.loads(REPOS.read_text())
     out = HERE
     readme = [
         '<div align="center">',
@@ -370,16 +436,18 @@ def main():
         # between them, which would widen the gaps), a <br> after each row.
         lines = ["", "<p>", f'<img src="assets/sections/{slug}.svg" alt="{path}" width="100%"><br>']
         for row in rows:
-            laid = [card(*repo, columns) for repo in row]
-            most = max(len(text) for _, _, text in laid)
-            h = 62 + (most - 1) * LINE + 18 + 20 + PAD
+            laid = [card(*repo, columns, known.get(repo[0], {}).get("release")) for repo in row]
+            most = max(len(text) for _, _, text, _, _ in laid)
+            chip_rows = max(rows for *_, rows in laid)
+            h = 62 + (most - 1) * LINE + 18 + CHIP_H + (chip_rows - 1) * CHIP_ROW + PAD
             links = []
-            for repo, (w, title, text) in zip(row, laid):
+            for repo, (w, title, text, placed, rows) in zip(row, laid):
                 name, _, about, tags, extra = repo
-                stars = counts.get(name, 0)
-                label = f"{title}: {about}"
+                stars = known.get(name, {}).get("stars", 0)
+                release = known.get(name, {}).get("release")
+                label = f"{title}: {about}" + (f" Latest release {release['tag']}." if release else "")
                 write(out / "cards" / f"{name}.svg",
-                      draw_card(w, h, title, text, tags, stars, extra.get("retired"), label))
+                      draw_card(w, h, title, text, placed, rows, stars, extra.get("retired"), label))
                 share = README_WIDTHS[1 if extra.get("wide") else columns]
                 links.append(f'<a href="{GH}{name}"><img src="assets/cards/{name}.svg" '
                              f'alt="{esc(label)}" width="{share}"></a>')

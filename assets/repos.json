@@ -1,0 +1,101 @@
+{
+  "BO2-Requiem-Zombies-Declassified": {
+    "stars": 2,
+    "release": {
+      "tag": "v2.0.1",
+      "date": "2026-11-26"
+    }
+  },
+  "BO2-TranZit-Revamped-2024-Mod-Source-Codes": {
+    "stars": 2,
+    "release": {
+      "tag": "switch-qol-v1",
+      "date": "2026-11-11"
+    }
+  },
+  "Debian-Hyprland": {
+    "stars": 0
+  },
+  "HolyScript": {
+    "stars": 1
+  },
+  "Holys-Overlay": {
+    "stars": 1,
+    "release": {
+      "tag": "v4.1",
+      "date": "2022-11-06"
+    }
+  },
+  "Holys-Overlay-V2": {
+    "stars": 1,
+    "release": {
+      "tag": "V2.2",
+      "date": "2024-01-13"
+    }
+  },
+  "Holys-Player-Logger": {
+    "stars": 0,
+    "release": {
+      "tag": "1.0",
+      "date": "2023-06-29"
+    }
+  },
+  "Lghub": {
+    "stars": 1,
+    "release": {
+      "tag": "v0.9.9.17",
+      "date": "2026-12-05"
+    }
+  },
+  "PlutoNuker5000": {
+    "stars": 0,
+    "release": {
+      "tag": "fuckdatdawg",
+      "date": "2024-04-03"
+    }
+  },
+  "Requiem-FOV-Patcher": {
+    "stars": 3
+  },
+  "Russian-Roulette": {
+    "stars": 0,
+    "release": {
+      "tag": "2.2.2",
+      "date": "2023-12-23"
+    }
+  },
+  "Simple-Stand-Console": {
+    "stars": 2
+  },
+  "Speed-1994": {
+    "stars": 0,
+    "release": {
+      "tag": "V1.0",
+      "date": "2024-04-23"
+    }
+  },
+  "VanishedVehiclesVaporizer": {
+    "stars": 0,
+    "release": {
+      "tag": "V1.0",
+      "date": "2024-04-21"
+    }
+  },
+  "attack-shark-x11": {
+    "stars": 0
+  },
+  "buckshot-roulette-nx": {
+    "stars": 1,
+    "release": {
+      "tag": "v1.0.0",
+      "date": "2026-12-04"
+    }
+  },
+  "yapfast": {
+    "stars": 0,
+    "release": {
+      "tag": "v0.3.0-dl.3",
+      "date": "2026-11-16"
+    }
+  }
+}
