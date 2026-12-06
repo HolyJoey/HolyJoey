@@ -31,5 +31,6 @@
 </p>
 
 <p>
+<img src="assets/sections/contact.svg" alt="~/contact" width="100%"><br>
 <img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">
 </p>

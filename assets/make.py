@@ -339,17 +339,19 @@ def draw_card(w, h, title, lines, placed, rows, stars, retired, label):
 
 
 def footer():
-    svg = Svg(WIDTHS[1], 112, 'echo $CONTACT: discord "holyjoey." Issues welcome on any repo.')
+    """The contact card, under its own ~/contact heading like the repos: the
+    Discord name, then the header's closing prompt."""
+    svg = Svg(WIDTHS[1], 122, 'discord "holyjoey." Issues welcome on any repo.')
     frame(svg)
-    svg.text(PAD, 32, "❯", 13, RED, bold=True)
-    svg.text(PAD + 16, 32, "echo $CONTACT", 13, TEXT)
-    svg.text(PAD, 56, "discord ", 13, BODY)
-    svg.text(PAD + width("discord ", 13), 56, '"holyjoey."', 13, WHITE, bold=True)
-    svg.text(PAD + width('discord "holyjoey."', 13), 56, " · issues welcome on any repo", 13, BODY)
+    svg.text(PAD, 34, "❯", TITLE_SIZE, RED, bold=True)
+    svg.text(PAD + width("❯ ", TITLE_SIZE), 34, "discord", TITLE_SIZE, WHITE, bold=True)
+    svg.text(PAD, 62, '"holyjoey."', BODY_SIZE, WHITE, bold=True)
+    svg.text(PAD + width('"holyjoey."', BODY_SIZE), 62, " · issues welcome on any repo", BODY_SIZE, BODY)
     seg = width("@joey", 13) + 22
-    svg.raw(arrow(PAD, 70, seg, 24, EDGE, False))
-    svg.text(PAD + 9, 87, "@joey", 13, TEXT, bold=True)
-    svg.raw(f'<rect class="cur" x="{PAD + seg + 20:g}" y="73" width="9" height="18" fill="{TEXT}"/>')
+    top = svg.h - PAD - 24
+    svg.raw(arrow(PAD, top, seg, 24, EDGE, False))
+    svg.text(PAD + 9, top + 17, "@joey", 13, TEXT, bold=True)
+    svg.raw(f'<rect class="cur" x="{PAD + seg + 20:g}" y="{top + 3:g}" width="9" height="18" fill="{TEXT}"/>')
     svg.style = BLINK
     return svg
 
@@ -455,8 +457,11 @@ def main():
         lines[-1] = lines[-1].removesuffix("<br>")
         lines.append("</p>")
         readme += lines
+    write(out / "sections" / "contact.svg", heading("~/contact", "1 contact"))
     write(out / "footer.svg", footer())
-    readme += ["", "<p>", '<img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">', "</p>", ""]
+    readme += ["", "<p>", '<img src="assets/sections/contact.svg" alt="~/contact" width="100%"><br>',
+               '<img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">',
+               "</p>", ""]
     (ROOT / "README.md").write_text("\n".join(readme))
 
 
