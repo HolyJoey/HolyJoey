@@ -240,9 +240,9 @@ BLINK = ("@keyframes b{50%{opacity:0}}.cur{animation:b 1.1s steps(1) infinite}"
          "@media (prefers-reduced-motion:reduce){.cur{animation:none}}")
 
 
-def heading(path, count):
+def heading(path, count, command="ls"):
     size, h = 13, 30
-    svg = Svg(WIDTHS[1], 40, f"HolyJoey {path}: ls, {count}")
+    svg = Svg(WIDTHS[1], 40, f"HolyJoey {path}: {command}" + (f", {count}" if count else ""))
     y = 5
     first = width("HolyJoey", size) + 24
     svg.raw(arrow(0, y, first, h, RED, False))
@@ -253,16 +253,18 @@ def heading(path, count):
     svg.text(x2 + 20, y + 20, path, size, WHITE, bold=True)
     x3 = x2 + second + 26
     svg.text(x3, y + 20, "❯", 14, RED, bold=True)
-    svg.text(x3 + 16, y + 20, "ls", 14, TEXT)
+    svg.text(x3 + 16, y + 20, command, 14, TEXT)
     # The header's cursor, blinking as it does.
-    cursor = x3 + 16 + width("ls", 14) + 8
+    cursor = x3 + 16 + width(command, 14) + 8
     svg.raw(f'<rect class="cur" x="{cursor:g}" y="{y + 6:g}" width="8" height="17" fill="{TEXT}"/>')
     svg.style = BLINK
     rule_start = cursor + 8 + 14
-    count_w = width(count, 12)
-    svg.raw(f'<rect x="{rule_start:g}" y="{y + h / 2:g}" width="{svg.w - count_w - 14 - rule_start:g}" '
+    # The count, when the command prints one, at the rule's end.
+    count_w = width(count, 12) + 14 if count else 0
+    svg.raw(f'<rect x="{rule_start:g}" y="{y + h / 2:g}" width="{svg.w - count_w - rule_start:g}" '
             f'height="1" fill="{EDGE}"/>')
-    svg.text(svg.w, y + 20, count, 12, MUTED, anchor="end")
+    if count:
+        svg.text(svg.w, y + 20, count, 12, MUTED, anchor="end")
     return svg
 
 
@@ -339,12 +341,12 @@ def draw_card(w, h, title, lines, placed, rows, stars, retired, label):
 
 
 def footer():
-    """The contact card, under its own ~/contact heading like the repos: the
-    Discord name, then the header's closing prompt."""
+    """What `cat discord.txt` prints under the ~/contact heading: the file's
+    name, the Discord name, then the header's closing prompt."""
     svg = Svg(WIDTHS[1], 122, 'discord "holyjoey." Issues welcome on any repo.')
     frame(svg)
     svg.text(PAD, 34, "❯", TITLE_SIZE, RED, bold=True)
-    svg.text(PAD + width("❯ ", TITLE_SIZE), 34, "discord", TITLE_SIZE, WHITE, bold=True)
+    svg.text(PAD + width("❯ ", TITLE_SIZE), 34, "discord.txt", TITLE_SIZE, WHITE, bold=True)
     svg.text(PAD, 62, '"holyjoey."', BODY_SIZE, WHITE, bold=True)
     svg.text(PAD + width('"holyjoey."', BODY_SIZE), 62, " · issues welcome on any repo", BODY_SIZE, BODY)
     seg = width("@joey", 13) + 22
@@ -457,7 +459,7 @@ def main():
         lines[-1] = lines[-1].removesuffix("<br>")
         lines.append("</p>")
         readme += lines
-    write(out / "sections" / "contact.svg", heading("~/contact", "1 contact"))
+    write(out / "sections" / "contact.svg", heading("~/contact", "", command="cat discord.txt"))
     write(out / "footer.svg", footer())
     readme += ["", "<p>", '<img src="assets/sections/contact.svg" alt="~/contact" width="100%"><br>',
                '<img src="assets/footer.svg" alt="Contact: Discord &quot;holyjoey.&quot; Issues welcome on any repo." width="100%">',
