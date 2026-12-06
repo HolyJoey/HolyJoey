@@ -6,39 +6,31 @@
 
 <br>
 
-### 🕹️ Switch ports
+<p>
+<img src="assets/sections/switch-ports.svg" alt="~/switch-ports" width="100%"><br>
+<a href="https://github.com/HolyJoey/buckshot-roulette-nx"><img src="assets/cards/buckshot-roulette-nx.svg" alt="buckshot-roulette-nx: Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. Online multiplayer with PC crossplay." width="100%"></a><br>
+<a href="https://holyjoey.github.io/buckshot-roulette-nx/"><img src="assets/buttons/build-in-browser.svg" alt="Build it in your browser" height="44"></a><a href="https://github.com/HolyJoey/buckshot-roulette-nx"><img src="assets/buttons/crossplay.svg" alt="Online multiplayer with PC crossplay" height="44"></a>
+</p>
 
-| repo | what it does |
-| --- | --- |
-| [**buckshot-roulette-nx**](https://github.com/HolyJoey/buckshot-roulette-nx) | Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. Online multiplayer with PC crossplay. Build it [in your browser](https://holyjoey.github.io/buckshot-roulette-nx/) from your own copy. |
+<p>
+<img src="assets/sections/desktop-tools.svg" alt="~/desktop-tools" width="100%"><br>
+<a href="https://github.com/HolyJoey/Lghub"><img src="assets/cards/Lghub.svg" alt="Lghub: Logitech G HUB, reverse-engineered for Linux." width="50%"></a><a href="https://github.com/HolyJoey/attack-shark-x11"><img src="assets/cards/attack-shark-x11.svg" alt="attack-shark-x11: Attack Shark X11 mouse config on Linux." width="50%"></a><br>
+<a href="https://github.com/HolyJoey/Debian-Hyprland"><img src="assets/cards/Debian-Hyprland.svg" alt="Debian-Hyprland: My whole Hyprland setup for Debian 13. One script installs it all, unattended." width="50%"></a><a href="https://github.com/HolyJoey/yapfast"><img src="assets/cards/yapfast.svg" alt="yapfast: Yapfast fork restyled to look like Discord&#x27;s own app." width="50%"></a>
+</p>
 
-### 💻 Desktop & tools
+<p>
+<img src="assets/sections/bo2-requiem.svg" alt="~/bo2-requiem" width="100%"><br>
+<a href="https://github.com/HolyJoey/Requiem-FOV-Patcher"><img src="assets/cards/Requiem-FOV-Patcher.svg" alt="Requiem-FOV-Patcher: Up to 160 FOV for Zombies and Multiplayer on Switch and Android. Patches your own files in the browser." width="50%"></a><a href="https://github.com/HolyJoey/BO2-Requiem-Zombies-Declassified"><img src="assets/cards/BO2-Requiem-Zombies-Declassified.svg" alt="Zombies-Declassified: Zombies Declassified 2.0.5 fixed for Switch and Android: crash fixes, loading screens, map art, faster loading." width="50%"></a><br>
+<a href="https://github.com/HolyJoey/BO2-TranZit-Revamped-2024-Mod-Source-Codes"><img src="assets/cards/BO2-TranZit-Revamped-2024-Mod-Source-Codes.svg" alt="BO2-TranZit-Revamped: Ultimateman&#x27;s TranZit Revamped ported to Switch: lobby crash fix, precompiled scripts, new ammo counter. Plus a QOL version." width="100%"></a>
+</p>
 
-| repo | what it does |
-| --- | --- |
-| [**Lghub**](https://github.com/HolyJoey/Lghub) | Logitech G HUB, reverse-engineered for Linux. |
-| [**attack-shark-x11**](https://github.com/HolyJoey/attack-shark-x11) | Attack Shark X11 mouse config on Linux. |
-| [**Debian-Hyprland**](https://github.com/HolyJoey/Debian-Hyprland) | My whole Hyprland setup for Debian 13. One script installs it all, unattended. |
-| [**yapfast**](https://github.com/HolyJoey/yapfast) | Yapfast fork restyled to look like Discord's own app. |
+<p>
+<img src="assets/sections/gta-v-stand.svg" alt="~/gta-v-stand" width="100%"><br>
+<a href="https://github.com/HolyJoey/HolyScript"><img src="assets/cards/HolyScript.svg" alt="HolyScript: Host info, join alerts with language, bounty loops, session hopping, Bouncy Castle Simulator." width="33.33%"></a><a href="https://github.com/HolyJoey/Holys-Overlay-V2"><img src="assets/cards/Holys-Overlay-V2.svg" alt="Holys-Overlay-V2: A drawn overlay: session, host, players, modders, FPS and entity pools." width="33.33%"></a><a href="https://github.com/HolyJoey/Holys-Overlay"><img src="assets/cards/Holys-Overlay.svg" alt="Holys-Overlay: The original, with a per-player panel: rank, modder status, language, vehicle." width="33.33%"></a><br>
+<a href="https://github.com/HolyJoey/Holys-Player-Logger"><img src="assets/cards/Holys-Player-Logger.svg" alt="Holys-Player-Logger: Every join to a txt file, with name, Rockstar ID and time." width="33.33%"></a><a href="https://github.com/HolyJoey/Russian-Roulette"><img src="assets/cards/Russian-Roulette.svg" alt="Russian-Roulette: Players type playrr in chat and pull the trigger. Lose and they crash." width="33.33%"></a><a href="https://github.com/HolyJoey/Speed-1994"><img src="assets/cards/Speed-1994.svg" alt="Speed-1994: The bomb arms at 50 MPH and goes off if you drop below it." width="33.33%"></a><br>
+<a href="https://github.com/HolyJoey/PlutoNuker5000"><img src="assets/cards/PlutoNuker5000.svg" alt="PlutoNuker5000: Renames every .pluto script in your Stand folder to .lua." width="33.33%"></a><a href="https://github.com/HolyJoey/Simple-Stand-Console"><img src="assets/cards/Simple-Stand-Console.svg" alt="Simple-Stand-Console: A .bat that tails Stand&#x27;s log live in a console window." width="33.33%"></a><a href="https://github.com/HolyJoey/VanishedVehiclesVaporizer"><img src="assets/cards/VanishedVehiclesVaporizer.svg" alt="VanishedVehiclesVaporizer: Deleted the invisible cars car gifting left behind." width="33.33%"></a>
+</p>
 
-### 🎮 BO2 Requiem (Switch / Android)
-
-| repo | what it does |
-| --- | --- |
-| [**Requiem-FOV-Patcher**](https://github.com/HolyJoey/Requiem-FOV-Patcher) | Up to 160 FOV for Zombies and Multiplayer on Switch and Android. Patches your own files in the browser. |
-| [**BO2-Requiem-Zombies-Declassified**](https://github.com/HolyJoey/BO2-Requiem-Zombies-Declassified) | Zombies Declassified 2.0.5 fixed for Switch and Android: crash fixes, loading screens, map art, faster loading. |
-| [**BO2-TranZit-Revamped**](https://github.com/HolyJoey/BO2-TranZit-Revamped-2024-Mod-Source-Codes) | Ultimateman's TranZit Revamped ported to Switch: lobby crash fix, precompiled scripts, new ammo counter. Plus a QOL version. |
-
-### 🧩 GTA V Stand
-
-| script | what it does |
-| --- | --- |
-| [**HolyScript**](https://github.com/HolyJoey/HolyScript) | Grab bag: host and script host with ping, join alerts with player language, bounty loops, a chat command to TP to you, auto session hopping, and a Bouncy Castle Simulator. |
-| [**Holys-Overlay-V2**](https://github.com/HolyJoey/Holys-Overlay-V2) | Replaces Stand's plain-text info overlay with a drawn one: session type, host, players, modders, friends, FPS and entity pools. |
-| [**Holys-Overlay**](https://github.com/HolyJoey/Holys-Overlay) | The original, with a per-player panel too: rank, modder and attacker status, language, input device, boss and vehicle. |
-| [**Holys-Player-Logger**](https://github.com/HolyJoey/Holys-Player-Logger) | Writes every join to a txt file with name, Rockstar ID and timestamp. |
-| [**Russian-Roulette**](https://github.com/HolyJoey/Russian-Roulette) | Players type `playrr` in chat and pull the trigger. Lose and they get crashed. |
-| [**Speed-1994**](https://github.com/HolyJoey/Speed-1994) | Speed (1994) in GTA. The bomb arms at 50 MPH and goes off if you drop below it. |
-| [**PlutoNuker5000**](https://github.com/HolyJoey/PlutoNuker5000) | Renames every `.pluto` script in your Stand folder to `.lua`. Pluto, nuked. |
-| [**VanishedVehiclesVaporizer**](https://github.com/HolyJoey/VanishedVehiclesVaporizer) | Auto-deletes the invisible cars that car gifting left behind. Retired since R* patched gifting. |
-| [**Simple-Stand-Console**](https://github.com/HolyJoey/Simple-Stand-Console) | A `.bat` that tails Stand's log live in a console window. |
+<p>
+<img src="assets/footer.svg" alt="Contact: Discord holyjoey. Issues welcome on any repo." width="100%">
+</p>
