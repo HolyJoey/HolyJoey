@@ -4,27 +4,38 @@ as SVGs in the style of terminal.svg, and writes README.md around them.
 
 terminal.svg is drawn by hand and left alone. Run from anywhere:
 
-    python3 assets/make.py
+    python3 assets/make.py                  # with the counts in stars.json
+    python3 assets/make.py --update-stars   # asks GitHub for the counts first
 
-Each SVG carries its own subset of JetBrains Mono (Nerd Font Mono), so GitHub,
-which loads no outside fonts into an <img>, shows the same letters everywhere.
-Needs fontTools and brotli (Debian: python3-fonttools python3-brotli).
+.github/workflows/stars.yml runs the second each week and commits what
+changed. Each SVG carries its own subset of the JetBrains Mono in fonts/, so
+GitHub, which loads no outside fonts into an <img>, shows the same letters
+everywhere. Needs fontTools and brotli (Debian: python3-fonttools
+python3-brotli; pip: fonttools brotli).
 """
 
+import argparse
 import base64
 import html
 import io
+import json
 import logging
+import os
 from pathlib import Path
+import urllib.request
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-FONTS = Path.home() / ".local/share/fonts/JetBrainsMonoNerd"
-REGULAR = FONTS / "JetBrainsMonoNerdFontMono-Regular.ttf"
-BOLD = FONTS / "JetBrainsMonoNerdFontMono-Bold.ttf"
+# JetBrains Mono (Nerd Font Mono), cut to ASCII, ❯, · and ’; see fonts/OFL.txt.
+FONTS = HERE / "fonts"
+REGULAR = FONTS / "JetBrainsMono-Regular.ttf"
+BOLD = FONTS / "JetBrainsMono-Bold.ttf"
+# Each repo's stars, as GitHub last said.
+STARS = HERE / "stars.json"
+USER = "HolyJoey"
 
 # terminal.svg's colours.
 BG = "#131313"
@@ -44,62 +55,62 @@ logging.getLogger("fontTools.subset").setLevel(logging.ERROR)
 ADVANCE = 0.6  # JetBrains Mono: every glyph is 600/1000 em wide.
 
 # Each section: its folder, its column count, and its repos as
-# (repo, shown name, description, tags, stars, extra).
+# (repo, shown name, description, tags, extra). Stars come from stars.json.
 SECTIONS = [
     ("~/switch-ports", 1, [
         ("buckshot-roulette-nx", None,
          "Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. "
          "Online multiplayer with PC crossplay. Build it in your browser from your own copy.",
-         ["GDScript", "homebrew", "deko3d"], 1, {}),
+         ["GDScript", "homebrew", "deko3d"], {}),
     ]),
     ("~/desktop-tools", 2, [
         ("Lghub", None, "Logitech G HUB, reverse-engineered for Linux.",
-         ["Python", "reverse engineering"], 1, {}),
+         ["Python", "reverse engineering"], {}),
         ("attack-shark-x11", None, "Attack Shark X11 mouse config on Linux.",
-         ["Python", "hardware"], 0, {}),
+         ["Python", "hardware"], {}),
         ("Debian-Hyprland", None,
          "My whole Hyprland setup for Debian 13. One script installs it all, unattended.",
-         ["Shell", "dotfiles"], 0, {}),
+         ["Shell", "dotfiles"], {}),
         ("yapfast", None, "Yapfast fork restyled to look like Discord's own app.",
-         ["Rust", "fork"], 0, {}),
+         ["Rust", "fork"], {}),
     ]),
     ("~/bo2-requiem", 2, [
         ("Requiem-FOV-Patcher", None,
          "Up to 160 FOV for Zombies and Multiplayer on Switch and Android. "
          "Patches your own files in the browser.",
-         ["HTML", "Switch", "Android"], 3, {}),
+         ["HTML", "Switch", "Android"], {}),
         ("BO2-Requiem-Zombies-Declassified", "Zombies-Declassified",
          "Zombies Declassified 2.0.5 fixed for Switch and Android: crash fixes, "
          "loading screens, map art, faster loading.",
-         ["Switch", "Android"], 2, {}),
+         ["Switch", "Android"], {}),
         ("BO2-TranZit-Revamped-2024-Mod-Source-Codes", "BO2-TranZit-Revamped",
          "Ultimateman's TranZit Revamped ported to Switch: lobby crash fix, precompiled "
          "scripts, new ammo counter. Plus a QOL version.",
-         ["GSC", "port"], 2, {"wide": True}),
+         ["GSC", "port"], {"wide": True}),
     ]),
     ("~/gta-v-stand", 3, [
         ("HolyScript", None,
          "Host info, join alerts with language, bounty loops, session hopping, "
-         "Bouncy Castle Simulator.", ["Lua"], 1, {}),
+         "Bouncy Castle Simulator.", ["Lua"], {}),
         ("Holys-Overlay-V2", None,
          "A drawn overlay: session, host, players, modders, FPS and entity pools.",
-         ["Lua"], 1, {}),
+         ["Lua"], {}),
         ("Holys-Overlay", None,
          "The original, with a per-player panel: rank, modder status, language, vehicle.",
-         ["Lua"], 1, {}),
+         ["Lua"], {}),
         ("Holys-Player-Logger", None,
-         "Every join to a txt file, with name, Rockstar ID and time.", ["Lua"], 0, {}),
+         "Every join to a txt file, with name, Rockstar ID and time.", ["Lua"], {}),
         ("Russian-Roulette", None,
          "Players type playrr in chat and pull the trigger. Lose and they crash.",
-         ["Lua"], 0, {}),
+         ["Lua"], {}),
         ("Speed-1994", None,
-         "The bomb arms at 50 MPH and goes off if you drop below it.", ["Lua"], 0, {}),
+         "The bomb arms at 50 MPH and goes off if you drop below it.", ["Lua"], {}),
         ("PlutoNuker5000", None,
-         "Renames every .pluto script in your Stand folder to .lua.", ["Lua"], 0, {}),
+         "Renames every .pluto script in your Stand folder to .lua.", ["Lua"], {}),
         ("Simple-Stand-Console", None,
-         "A .bat that tails Stand's log live in a console window.", ["Batch"], 2, {}),
+         "A .bat that tails Stand's log live in a console window.", ["Batch"], {}),
         ("VanishedVehiclesVaporizer", None,
-         "Deleted the invisible cars car gifting left behind.", ["Lua"], 0,
+         "Deleted the invisible cars car gifting left behind.", ["Lua"],
          {"retired": True}),
     ]),
 ]
@@ -243,7 +254,7 @@ def heading(path, count):
     return svg
 
 
-def card(name, shown, text, tags, stars, extra, columns):
+def card(name, shown, text, tags, extra, columns):
     w = WIDTHS[1 if extra.get("wide") else columns]
     title = shown or name
     lines = wrap(text, BODY_SIZE, w - 2 * PAD)
@@ -299,7 +310,30 @@ def write(path, svg):
     path.write_text(svg.render())
 
 
+def update_stars():
+    """Asks GitHub for the stars of every repo of the account's."""
+    request = urllib.request.Request(
+        f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme"})
+    if token := os.environ.get("GITHUB_TOKEN"):
+        request.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(request, timeout=30) as response:
+        repos = json.load(response)
+    shown = {repo[0] for _, _, repos_ in SECTIONS for repo in repos_}
+    counts = {repo["name"]: repo["stargazers_count"] for repo in repos if repo["name"] in shown}
+    missing = shown - counts.keys()
+    if missing:
+        raise SystemExit(f"GitHub didn't list {', '.join(sorted(missing))}; stars.json left as it was")
+    STARS.write_text(json.dumps(dict(sorted(counts.items())), indent=2) + "\n")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--update-stars", action="store_true", help="ask GitHub for the star counts first")
+    args = parser.parse_args()
+    if args.update_stars:
+        update_stars()
+    counts = json.loads(STARS.read_text())
     out = HERE
     readme = [
         '<div align="center">',
@@ -320,7 +354,7 @@ def main():
         # row is as tall as the tallest, so the row lines up.
         rows, row = [], []
         for repo in repos:
-            if repo[5].get("wide"):
+            if repo[4].get("wide"):
                 if row:
                     rows.append(row)
                     row = []
@@ -341,7 +375,8 @@ def main():
             h = 62 + (most - 1) * LINE + 18 + 20 + PAD
             links = []
             for repo, (w, title, text) in zip(row, laid):
-                name, _, about, tags, stars, extra = repo
+                name, _, about, tags, extra = repo
+                stars = counts.get(name, 0)
                 label = f"{title}: {about}"
                 write(out / "cards" / f"{name}.svg",
                       draw_card(w, h, title, text, tags, stars, extra.get("retired"), label))
