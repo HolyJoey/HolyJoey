@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the profile README's section headings, repo cards, buttons and footer
+"""Draws the profile README's section headings, repo cards and footer
 as SVGs in the style of terminal.svg, and writes README.md around them.
 
 terminal.svg is drawn by hand and left alone. Run from anywhere:
@@ -49,7 +49,7 @@ SECTIONS = [
     ("~/switch-ports", 1, [
         ("buckshot-roulette-nx", None,
          "Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. "
-         "Online multiplayer with PC crossplay.",
+         "Online multiplayer with PC crossplay. Build it in your browser from your own copy.",
          ["GDScript", "homebrew", "deko3d"], 1, {}),
     ]),
     ("~/desktop-tools", 2, [
@@ -108,7 +108,7 @@ SECTIONS = [
 NOUNS = {"~/gta-v-stand": "script"}
 
 # Every image has this transparent margin all round, and the README places
-# them edge to edge, so cards, headings and buttons keep even 10 px gaps and
+# them edge to edge, so cards and headings keep even 10 px gaps and
 # line up on both sides.
 MARGIN = 5
 
@@ -160,7 +160,7 @@ def font_face(chars, bold):
     options.name_IDs = []
     options.notdef_outline = True
     options.hinting = False
-    font = TTFont(source)
+    font = TTFont(source, recalcTimestamp=False)  # the same bytes on every run
     subsetter = subset.Subsetter(options)
     subsetter.populate(text="".join(sorted(set(chars))) or " ")
     subsetter.subset(font)
@@ -277,23 +277,6 @@ def draw_card(w, h, title, lines, tags, stars, retired, label):
     return svg
 
 
-def button(label, primary):
-    size = 12
-    w = width(label, size) + (44 if primary else 28)
-    svg = Svg(w, 34, label)
-    if primary:
-        svg.raw(f'<rect x="0" y="0" width="{w:g}" height="34" rx="6" fill="{RED}"/>')
-        # An arrow out of a box, as for a link that leaves GitHub.
-        svg.raw(f'<g transform="translate(14 10)" fill="none" stroke="{WHITE}" stroke-width="1.6" '
-                f'stroke-linecap="round" stroke-linejoin="round"><path d="M8 1h5v5"/><path d="M6 8 13 1"/>'
-                f'<path d="M13 8.5V12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h3.5"/></g>')
-        svg.text(36, 22, label, size, WHITE, bold=True)
-    else:
-        svg.raw(f'<rect x="0.5" y="0.5" width="{w - 1:g}" height="33" rx="6" fill="{BG}" stroke="{DEEP}"/>')
-        svg.text(14, 22, label, size, TEXT)
-    return svg
-
-
 def footer():
     svg = Svg(WIDTHS[1], 112, "echo $CONTACT: discord holyjoey. Issues welcome on any repo.")
     frame(svg)
@@ -366,14 +349,6 @@ def main():
                 links.append(f'<a href="{GH}{name}"><img src="assets/cards/{name}.svg" '
                              f'alt="{esc(label)}" width="{share}"></a>')
             lines.append("".join(links) + "<br>")
-        if path == "~/switch-ports":
-            write(out / "buttons" / "build-in-browser.svg", button("build it in your browser", True))
-            write(out / "buttons" / "crossplay.svg", button("online · PC crossplay", False))
-            lines.append(
-                '<a href="https://holyjoey.github.io/buckshot-roulette-nx/"><img src="assets/buttons/build-in-browser.svg" '
-                'alt="Build it in your browser" height="44"></a>'
-                f'<a href="{GH}buckshot-roulette-nx"><img src="assets/buttons/crossplay.svg" '
-                'alt="Online multiplayer with PC crossplay" height="44"></a>')
         lines[-1] = lines[-1].removesuffix("<br>")
         lines.append("</p>")
         readme += lines

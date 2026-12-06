@@ -8,8 +8,7 @@
 
 <p>
 <img src="assets/sections/switch-ports.svg" alt="~/switch-ports" width="100%"><br>
-<a href="https://github.com/HolyJoey/buckshot-roulette-nx"><img src="assets/cards/buckshot-roulette-nx.svg" alt="buckshot-roulette-nx: Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. Online multiplayer with PC crossplay." width="100%"></a><br>
-<a href="https://holyjoey.github.io/buckshot-roulette-nx/"><img src="assets/buttons/build-in-browser.svg" alt="Build it in your browser" height="44"></a><a href="https://github.com/HolyJoey/buckshot-roulette-nx"><img src="assets/buttons/crossplay.svg" alt="Online multiplayer with PC crossplay" height="44"></a>
+<a href="https://github.com/HolyJoey/buckshot-roulette-nx"><img src="assets/cards/buckshot-roulette-nx.svg" alt="buckshot-roulette-nx: Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. Online multiplayer with PC crossplay. Build it in your browser from your own copy." width="100%"></a>
 </p>
 
 <p>
