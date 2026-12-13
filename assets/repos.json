@@ -85,10 +85,10 @@
     "stars": 0
   },
   "buckshot-roulette-nx": {
-    "stars": 1,
+    "stars": 4,
     "release": {
-      "tag": "v1.0.0",
-      "date": "2026-12-04"
+      "tag": "v1.0.1",
+      "date": "2026-12-13"
     }
   },
   "yapfast": {
