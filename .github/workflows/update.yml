@@ -1,11 +1,11 @@
-# Each Monday, asks GitHub for every repo's stars and latest release, redraws
+# Every 6 hours, asks GitHub for every repo's stars and latest release, redraws
 # the cards and commits them if anything changed. Run it by hand from the
 # Actions tab too.
 name: Update stars and releases
 
 on:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
