@@ -41,7 +41,7 @@
     }
   },
   "Lghub": {
-    "stars": 1,
+    "stars": 2,
     "release": {
       "tag": "v0.9.9.17",
       "date": "2026-12-05"
@@ -85,7 +85,7 @@
     "stars": 0
   },
   "buckshot-roulette-nx": {
-    "stars": 4,
+    "stars": 7,
     "release": {
       "tag": "v1.0.1",
       "date": "2026-12-13"
