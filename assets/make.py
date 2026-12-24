@@ -60,7 +60,11 @@ ADVANCE = 0.6  # JetBrains Mono: every glyph is 600/1000 em wide.
 # (repo, shown name, description, tags, extra). Stars and releases come from
 # repos.json.
 SECTIONS = [
-    ("~/switch-ports", 1, [
+    ("~/switch-homebrew", 1, [
+        ("HolyLauncher", None,
+         "A light launcher that puts your games' own artwork first, in four styles. Homebrew "
+         "with 4 cores or 39-bit without a forwarder, quick settings, the SD card on your PC over USB.",
+         ["C++", "homebrew", "deko3d"], {}),
         ("buckshot-roulette-nx", None,
          "Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. "
          "Online multiplayer with PC crossplay. Build it in your browser from your own copy.",
