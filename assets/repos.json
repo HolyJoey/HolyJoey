@@ -17,9 +17,9 @@
     "stars": 0
   },
   "HolyLauncher": {
-    "stars": 2,
+    "stars": 3,
     "release": {
-      "tag": "v0.9.7",
+      "tag": "v0.9.8",
       "date": "2026-12-24"
     }
   },
