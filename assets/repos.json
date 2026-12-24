@@ -16,10 +16,10 @@
   "Debian-Hyprland": {
     "stars": 0
   },
-  "HolyLauncher": {
+  "HeliumNX": {
     "stars": 3,
     "release": {
-      "tag": "v0.9.9.1",
+      "tag": "v0.9.10",
       "date": "2026-12-24"
     }
   },

@@ -61,7 +61,7 @@ ADVANCE = 0.6  # JetBrains Mono: every glyph is 600/1000 em wide.
 # repos.json.
 SECTIONS = [
     ("~/switch-homebrew", 1, [
-        ("HolyLauncher", None,
+        ("HeliumNX", None,
          "A light launcher that puts your games' own artwork first, in four styles. Homebrew "
          "with 4 cores or 39-bit without a forwarder, quick settings, the SD card on your PC over USB.",
          ["C++", "homebrew", "deko3d"], {}),
