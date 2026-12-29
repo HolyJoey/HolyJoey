@@ -69,6 +69,10 @@ SECTIONS = [
          "Buckshot Roulette running natively on the Switch, on a custom deko3d renderer. "
          "Online multiplayer with PC crossplay. Build it in your browser from your own copy.",
          ["GDScript", "homebrew", "deko3d"], {}),
+        ("naughty-bear-nx", None,
+         "Naughty Bear running natively on the Switch: a port of the Xbox 360 Gold Edition with a "
+         "deko3d renderer and frame generation. Build it in your browser from your own copy.",
+         ["C++", "homebrew", "deko3d"], {}),
     ]),
     ("~/desktop-tools", 2, [
         ("Lghub", None, "Logitech G HUB, reverse-engineered for Linux.",
