@@ -17,7 +17,7 @@
     "stars": 0
   },
   "HeliumNX": {
-    "stars": 48,
+    "stars": 51,
     "release": {
       "tag": "v0.9.30",
       "date": "2026-12-29"
@@ -99,7 +99,7 @@
     }
   },
   "naughty-bear-nx": {
-    "stars": 1,
+    "stars": 2,
     "release": {
       "tag": "v1.0.0",
       "date": "2026-12-30"
