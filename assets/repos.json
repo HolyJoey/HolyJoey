@@ -17,10 +17,10 @@
     "stars": 0
   },
   "HeliumNX": {
-    "stars": 53,
+    "stars": 55,
     "release": {
-      "tag": "v0.9.30",
-      "date": "2026-12-29"
+      "tag": "v0.9.32",
+      "date": "2026-12-31"
     }
   },
   "HolyScript": {
