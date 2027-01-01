@@ -17,7 +17,7 @@
     "stars": 0
   },
   "HeliumNX": {
-    "stars": 55,
+    "stars": 65,
     "release": {
       "tag": "v0.9.32",
       "date": "2026-12-31"
@@ -92,7 +92,7 @@
     "stars": 0
   },
   "buckshot-roulette-nx": {
-    "stars": 9,
+    "stars": 10,
     "release": {
       "tag": "v1.0.1",
       "date": "2026-12-13"
